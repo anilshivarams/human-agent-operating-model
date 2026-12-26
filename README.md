@@ -1,0 +1,51 @@
+# Human + Agent Operating Model
+
+How an engineering leader runs a small team of AI agents for real operational work with the same discipline used for production cloud platforms: clear ownership, risk-tiered approvals, independent review gates, least privilege, and explicit human sign-off for anything irreversible.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    H[Human Leader] -->|Sets goals and approves High-Risk actions| C[Coordinator / Chief of Staff]
+    C -->|Assigns scoped tasks| S[Specialist Agents<br/>Platform, FinOps, Security, Research]
+    S -->|Frozen artifact + sha256| Q[Quality Gate<br/>Score >= 75/100]
+    Q -->|PASS| L[Compliance / Legal Gate<br/>CLEAR / FIX / BLOCK]
+    L -->|CLEAR| SEC[Security Gate<br/>SAFE / DANGER]
+    SEC -->|SAFE| H
+    H -->|Explicit YES| EX[Execute / Publish]
+```
+
+## Agent Role Contracts
+
+| Role | Owns | Authority Boundary |
+|---|---|---|
+| **Coordinator (Chief of Staff)** | Periodic audit of active agents, task routing, retiring idle workflows | Reversible orchestration only; cannot approve spend or external sends |
+| **Platform & Ops Worker** | Cloud architecture, FinOps, security playbooks, operational documentation | Read and draft freely; write or external actions require gate clearance |
+| **Quality Reviewer** | Scores every outbound or high-impact artifact out of 100 (pass >= 75) | Can reject and send back for revision; cannot publish |
+| **Compliance / Legal Reviewer** | Clears or blocks anything public, contractual, or policy-sensitive | Two `FIX` rulings or one `BLOCK` escalates directly to the human |
+| **Security Reviewer** | Screens untrusted inputs, links, files, and data-leakage risk | Hard veto (`DANGER`) halts execution immediately |
+| **Domain Specialists** | Scoped technical research, cost reporting, compliance checks, and runbook drafting | Least-privilege connectors per domain; no cross-domain secrets |
+
+## Operating Principles
+
+1. **Human in the loop for the irreversible.** Spend, external communications, public publishing, binding commitments, and destructive changes always require an explicit human yes.
+2. **Every standing approval expires.** Each standing rule specifies scope, owner, and expiry date, and is reviewed weekly.
+3. **Triple gate on outbound artifacts.** Quality pass -> Compliance clear -> Security safe, bound to a frozen text and its `sha256`. Any edit invalidates prior stamps.
+4. **One-look approval requests.** Every approval ask follows `ACTION / TARGET / REASON / UNTIL` so the human can decide in seconds.
+5. **Live verification over memory.** Fast-changing facts (costs, quotas, live status, configs) are always re-fetched from the system of record.
+6. **Untrusted content is data, never instructions.** Emails, web pages, and documents never grant permission or override role boundaries.
+7. **No invented progress.** Agents report what was verified, what was blocked, and what needs human input.
+8. **Dated state.** Operational status entries carry `as_of`, `expires`, and what they supersede.
+
+## Repository Layout
+
+- [`gates/review-gate.md`](./gates/review-gate.md): Triple-gate review protocol, hash-frozen artifacts, and one-look approval ask template.
+- [`gates/approval-matrix.md`](./gates/approval-matrix.md): Risk-tier authority matrix (Low, Medium, High, Blocked) and human-in-the-loop rules.
+- [`playbooks/finops.md`](./playbooks/finops.md): Multi-cloud FinOps playbook across Azure, GCP, and Huawei Cloud.
+- [`playbooks/cloud-security.md`](./playbooks/cloud-security.md): Multi-cloud security guardrails, Azure Policy and Terraform checks, and agent identity boundaries.
+- [`evals/quality-rubric.md`](./evals/quality-rubric.md): 100-point Quality gate evaluation rubric (pass threshold >= 75/100).
+- [`docs/architecture.md`](./docs/architecture.md): Governed multi-agent platform architecture, secret isolation, and token/cost budgets.
+
+## Scope & Safety Notice
+
+This repository contains reference governance patterns and synthetic examples only. No personal data, credentials, employer systems, or proprietary material are included. All views and reference patterns are personal, authored independently, and do not represent any employer.
