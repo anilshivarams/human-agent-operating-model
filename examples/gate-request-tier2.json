@@ -1,0 +1,46 @@
+{
+  "tier": 2,
+  "action_class": "merge-nonprod-iac",
+  "author": "finops-specialist",
+  "artifact_path": "artifacts/nonprod-aks-schedule.tf",
+  "frozen_sha256": "822974d328093aa40da09a03f2fd608a9a2358e70eb0f317d49e615215c5db7d",
+  "now": "2026-12-15T10:00:00Z",
+  "action": "Merge Terraform PR #142 to scale the non-prod AKS user node pool to 1 node between 20:00 and 07:00 UTC on weekdays",
+  "target": "azure/sub-nonprod-platform/aks-dev-01",
+  "reason": "60-day utilization shows <5% CPU overnight; estimated saving $1,150/month; reversible via PR revert",
+  "stamps": [
+    {
+      "gate": "quality",
+      "verdict": "PASS",
+      "score": 88,
+      "stamp_id": "QUALITY-20261215-04",
+      "reviewer": "quality-reviewer",
+      "sha256": "822974d328093aa40da09a03f2fd608a9a2358e70eb0f317d49e615215c5db7d",
+      "at": "2026-12-15T09:10:00Z"
+    },
+    {
+      "gate": "legal",
+      "verdict": "CLEAR",
+      "stamp_id": "LEGAL-20261215-04",
+      "reviewer": "compliance-reviewer",
+      "sha256": "822974d328093aa40da09a03f2fd608a9a2358e70eb0f317d49e615215c5db7d",
+      "at": "2026-12-15T09:20:00Z"
+    },
+    {
+      "gate": "security",
+      "verdict": "SAFE",
+      "stamp_id": "SECURITY-20261215-04",
+      "reviewer": "security-reviewer",
+      "sha256": "822974d328093aa40da09a03f2fd608a9a2358e70eb0f317d49e615215c5db7d",
+      "at": "2026-12-15T09:30:00Z"
+    }
+  ],
+  "approval": {
+    "decision": "YES",
+    "sha256": "822974d328093aa40da09a03f2fd608a9a2358e70eb0f317d49e615215c5db7d",
+    "action": "Merge Terraform PR #142 to scale the non-prod AKS user node pool to 1 node between 20:00 and 07:00 UTC on weekdays",
+    "target": "azure/sub-nonprod-platform/aks-dev-01",
+    "at": "2026-12-15T09:45:00Z",
+    "approver": "human-leader"
+  }
+}

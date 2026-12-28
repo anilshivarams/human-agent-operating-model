@@ -39,3 +39,12 @@ TARGET: Azure subscription sub-nonprod-platform / cluster aks-dev-01
 REASON: 60-day utilization report shows <5% CPU overnight; estimated saving $1,150/month; zero prod SLO impact; reversible via PR revert
 UNTIL:  One-off merge (schedule reviewed monthly)
 ```
+
+## Machine-Enforced Invalidation
+
+[`approval_gate.py`](./approval_gate.py) turns this protocol into a check an orchestrator can call before any execution step:
+
+- **Hash binding:** stamps and approvals carry the artifact `sha256`; anything bound to an older hash is reported as stale and ignored.
+- **Stale human approval:** a `YES` timestamped before the latest gate stamp does not count. This mirrors the practice of dismissing code-review approvals when new commits land, applied to human sign-off on agent work.
+- **Exact scope:** the approval must name the same `ACTION` and `TARGET` as the request; a standing approval must match its action class, target glob, owner, and a future `UNTIL`.
+- **Ordering and independence:** Quality, Legal, and Security stamps must be in sequence, and a stamp issued by the authoring agent is ignored.

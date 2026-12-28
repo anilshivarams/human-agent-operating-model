@@ -1,0 +1,39 @@
+name: Human + Agent Operating Model CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    name: Hygiene, Approval Gate Tests & Smoke Run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Repository hygiene (links, JSON, secrets/PII patterns)
+        run: python3 scripts/validate_repo.py
+
+      - name: Approval gate unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke test - fully gated Tier 2 request is allowed
+        run: python3 gates/approval_gate.py examples/gate-request-tier2.json
+
+      - name: Smoke test - YES given before the latest stamp must not execute
+        run: |
+          set +e
+          python3 gates/approval_gate.py examples/gate-request-stale-approval.json
+          code=$?
+          test "$code" -eq 10

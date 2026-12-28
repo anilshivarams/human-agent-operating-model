@@ -45,6 +45,24 @@ flowchart LR
 - [`playbooks/cloud-security.md`](./playbooks/cloud-security.md): Multi-cloud security guardrails, Azure Policy and Terraform checks, and agent identity boundaries.
 - [`evals/quality-rubric.md`](./evals/quality-rubric.md): 100-point Quality gate evaluation rubric (pass threshold >= 75/100).
 - [`docs/architecture.md`](./docs/architecture.md): Governed multi-agent platform architecture, secret isolation, and token/cost budgets.
+- [`gates/approval_gate.py`](./gates/approval_gate.py): Runnable, stdlib-only enforcement of the review gate and approval matrix, with [unit tests](./tests/test_approval_gate.py) and [synthetic examples](./examples/).
+
+## Run the Approval Gate
+
+The gate is executable policy, not just prose. Every reviewer stamp and every human `YES` is bound to the artifact `sha256`, and a `YES` given before the latest gate stamp is treated as stale, so a human always approves exactly what was reviewed.
+
+```bash
+python3 gates/approval_gate.py examples/gate-request-tier2.json            # ALLOW (exit 0)
+python3 gates/approval_gate.py examples/gate-request-stale-approval.json   # WAIT  (exit 10)
+python3 -m unittest discover -s tests -v
+```
+
+| Outcome | Exit | Meaning |
+|---|---|---|
+| `ALLOW` | 0 | Tier rules satisfied with current, hash-bound stamps and approval |
+| `WAIT` | 10 | Missing, stale, self-issued, or out-of-order stamp or approval |
+| `ESCALATE` | 20 | Legal `BLOCK` or two `FIX` rulings; route to the human leader |
+| `DENY` | 30 | Tier 3 action, Security `DANGER`, or a human decline (final) |
 
 ## Scope & Safety Notice
 
