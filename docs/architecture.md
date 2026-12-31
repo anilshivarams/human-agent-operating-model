@@ -59,6 +59,7 @@ flowchart TB
 - **Training loop before automation:** A workflow runs manually first, gets corrected, becomes a documented playbook, and is automated only after it runs reliably by hand.
 - **Failure circuit breaker:** If the same step fails twice, the agent stops, logs `BLOCKED` with the exact error, and notifies the Coordinator instead of burning tokens in a retry loop.
 - **Bounded routines:** Every recurring check carries a clear schedule, cost justification, and expiry review date. Idle or low-ROI automations are retired during the weekly audit.
+- **Outcome-based weekly review:** The Coordinator uses the [outcome review](./outcome-review.md) to reconcile model spend with independently accepted work and human review effort before proposing changes.
 
 ## State & Handoff Hygiene
 

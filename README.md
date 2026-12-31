@@ -44,6 +44,8 @@ flowchart LR
 - [`playbooks/finops.md`](./playbooks/finops.md): Multi-cloud FinOps playbook across Azure, GCP, and Huawei Cloud.
 - [`playbooks/cloud-security.md`](./playbooks/cloud-security.md): Multi-cloud security guardrails, Azure Policy and Terraform checks, and agent identity boundaries.
 - [`evals/quality-rubric.md`](./evals/quality-rubric.md): 100-point Quality gate evaluation rubric (pass threshold >= 75/100).
+- [`docs/outcome-review.md`](./docs/outcome-review.md): Weekly review of agent cost per independently accepted task, team comparisons, and model trials.
+- [`evals/outcome_review.py`](./evals/outcome_review.py): Runnable outcome review, with [unit tests](./tests/test_outcome_review.py) and a [synthetic ledger](./examples/outcome-review.json).
 - [`docs/architecture.md`](./docs/architecture.md): Governed multi-agent platform architecture, secret isolation, and token/cost budgets.
 - [`gates/approval_gate.py`](./gates/approval_gate.py): Runnable, stdlib-only enforcement of the review gate and approval matrix, with [unit tests](./tests/test_approval_gate.py) and [synthetic examples](./examples/).
 
@@ -63,6 +65,14 @@ python3 -m unittest discover -s tests -v
 | `WAIT` | 10 | Missing, stale, self-issued, or out-of-order stamp or approval |
 | `ESCALATE` | 20 | Legal `BLOCK` or two `FIX` rulings; route to the human leader |
 | `DENY` | 30 | Tier 3 action, Security `DANGER`, or a human decline (final) |
+
+## Run the Weekly Outcome Review
+
+The Coordinator can connect agent runs, including retries and shared work, to independently accepted outcomes. The [outcome review guide](./docs/outcome-review.md) explains the accounting rules and model-trial checks.
+
+```bash
+python3 evals/outcome_review.py examples/outcome-review.json --require-final   # REVIEW (exit 10)
+```
 
 ## Scope & Safety Notice
 

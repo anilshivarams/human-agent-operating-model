@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   validate-and-test:
-    name: Hygiene, Approval Gate Tests & Smoke Run
+    name: Hygiene, Unit Tests & Smoke Runs
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -37,3 +37,30 @@ jobs:
           python3 gates/approval_gate.py examples/gate-request-stale-approval.json
           code=$?
           test "$code" -eq 10
+
+      - name: Smoke test - outcome review reports costly and pending agent work
+        run: |
+          report_file="$(mktemp)"
+          trap 'rm -f "$report_file"' EXIT
+          set +e
+          python3 evals/outcome_review.py examples/outcome-review.json --require-final > "$report_file"
+          code=$?
+          cat "$report_file"
+          test "$code" -eq 10 || exit 1
+          python3 - "$report_file" <<'PY'
+          import json
+          import sys
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              report = json.load(handle)
+          assert report["outcome"] == "REVIEW"
+          assert report["overall"]["accepted_tasks"] == 8
+          assert report["overall"]["total_cost"] == "236.00"
+          assert report["overall"]["cost_per_accepted_task"] == "29.50"
+          found = {finding["code"] for finding in report["findings"]}
+          assert {"PEER_COST_OUTLIER", "STALE_PENDING", "UNATTRIBUTED_SPEND"} <= found, found
+          decisions = {trial["id"]: trial["decision"] for trial in report["model_trials"]}
+          assert decisions == {
+              "trial-low-investigation": "PROPOSE_CANARY",
+              "trial-high-feature": "KEEP_BASELINE",
+          }
+          PY

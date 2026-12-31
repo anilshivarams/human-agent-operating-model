@@ -1,0 +1,39 @@
+{
+  "period_start": "2026-12-21T00:00:00Z",
+  "period_end": "2026-12-28T00:00:00Z",
+  "as_of": "2026-12-30T00:00:00Z",
+  "currency": "USD",
+  "billed_model_cost": "151",
+  "human_hourly_rate": "60",
+  "tasks": [
+    {"id":"team-platform-feature-1","team":"team-platform","type":"feature","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"accepted","human_review_minutes":10,"verification":{"reviewer":"quality-reviewer","evidence":"evidence:team-platform-feature-1","at":"2026-12-23T09:00:00Z"}},
+    {"id":"team-data-feature-1","team":"team-data","type":"feature","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"accepted","human_review_minutes":10,"verification":{"reviewer":"quality-reviewer","evidence":"evidence:team-data-feature-1","at":"2026-12-23T09:00:00Z"}},
+    {"id":"team-platform-feature-2","team":"team-platform","type":"feature","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"accepted","human_review_minutes":10,"verification":{"reviewer":"quality-reviewer","evidence":"evidence:team-platform-feature-2","at":"2026-12-23T09:00:00Z"}},
+    {"id":"team-data-feature-2","team":"team-data","type":"feature","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"accepted","human_review_minutes":10,"verification":{"reviewer":"quality-reviewer","evidence":"evidence:team-data-feature-2","at":"2026-12-23T09:00:00Z"}},
+    {"id":"team-platform-feature-3","team":"team-platform","type":"feature","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"accepted","human_review_minutes":10,"verification":{"reviewer":"quality-reviewer","evidence":"evidence:team-platform-feature-3","at":"2026-12-23T09:00:00Z"}},
+    {"id":"team-data-feature-3","team":"team-data","type":"feature","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"accepted","human_review_minutes":10,"verification":{"reviewer":"quality-reviewer","evidence":"evidence:team-data-feature-3","at":"2026-12-23T09:00:00Z"}},
+    {"id":"investigation-1","team":"team-operations","type":"investigation","complexity":"low","started_at":"2026-12-21T09:00:00Z","outcome":"accepted","human_review_minutes":5,"verification":{"reviewer":"quality-reviewer","evidence":"evidence:investigation-1","at":"2026-12-23T09:00:00Z"}},
+    {"id":"operations-1","team":"team-operations","type":"operations","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"accepted","human_review_minutes":15,"verification":{"reviewer":"quality-reviewer","evidence":"evidence:operations-1","at":"2026-12-23T09:00:00Z"}},
+    {"id":"bug-rejected","team":"team-operations","type":"bug_fix","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"rejected","human_review_minutes":5},
+    {"id":"review-pending","team":"team-operations","type":"review","complexity":"medium","started_at":"2026-12-21T09:00:00Z","outcome":"pending","human_review_minutes":0}
+  ],
+  "runs": [
+    {"id":"run-team-platform-feature-1","agent":"platform-worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"8","allocations":[{"task":"team-platform-feature-1","weight":1}]},
+    {"id":"run-team-data-feature-1","agent":"platform-worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"24","allocations":[{"task":"team-data-feature-1","weight":1}]},
+    {"id":"run-team-platform-feature-2","agent":"platform-worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"8","allocations":[{"task":"team-platform-feature-2","weight":1}]},
+    {"id":"run-team-data-feature-2","agent":"platform-worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"24","allocations":[{"task":"team-data-feature-2","weight":1}]},
+    {"id":"run-team-platform-feature-3","agent":"platform-worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"8","allocations":[{"task":"team-platform-feature-3","weight":1}]},
+    {"id":"run-team-data-feature-3","agent":"platform-worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"24","allocations":[{"task":"team-data-feature-3","weight":1}]},
+    {"id":"run-investigation-1","agent":"worker","model":"standard","at":"2026-12-21T10:00:00Z","cost":"6","allocations":[{"task":"investigation-1","weight":1}]},
+    {"id":"run-operations-1","agent":"worker","model":"standard","at":"2026-12-21T10:00:00Z","cost":"6","allocations":[{"task":"operations-1","weight":1}]},
+    {"id":"run-bug-rejected","agent":"worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"12","allocations":[{"task":"bug-rejected","weight":1}]},
+    {"id":"run-review-pending","agent":"worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"3","allocations":[{"task":"review-pending","weight":1}]},
+    {"id":"run-unattributed","agent":"worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"15","allocations":[]},
+    {"id":"run-shared-context","agent":"coordinator","model":"standard","at":"2026-12-21T10:00:00Z","cost":"4","allocations":[{"task":"investigation-1","weight":1},{"task":"operations-1","weight":1}]},
+    {"id":"run-retry","agent":"platform-worker","model":"frontier","at":"2026-12-21T10:00:00Z","cost":"9","allocations":[{"task":"team-data-feature-1","weight":1}]}
+  ],
+  "model_trials": [
+    {"id":"trial-low-investigation","task_type":"investigation","complexity":"low","baseline_model":"frontier","candidate_model":"standard","split":"held_out","cases":[{"id":"c0","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":0,"critical_failure":false}},{"id":"c1","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":0,"critical_failure":false}},{"id":"c2","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":0,"critical_failure":false}},{"id":"c3","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":0,"critical_failure":false}},{"id":"c4","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":0,"critical_failure":false}}]},
+    {"id":"trial-high-feature","task_type":"feature","complexity":"high","baseline_model":"frontier","candidate_model":"standard","split":"held_out","cases":[{"id":"c0","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":2,"critical_failure":false}},{"id":"c1","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":2,"critical_failure":false}},{"id":"c2","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":2,"critical_failure":false}},{"id":"c3","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":2,"critical_failure":false}},{"id":"c4","baseline":{"accepted":true,"model_cost":"2","human_review_minutes":0,"critical_failure":false},"candidate":{"accepted":true,"model_cost":"1","human_review_minutes":2,"critical_failure":false}}]}
+  ]
+}

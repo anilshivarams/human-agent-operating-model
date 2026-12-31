@@ -20,6 +20,7 @@ Always execute levers in this sequence so commitments are never purchased on top
 - **Commitment Discipline:** Baseline steady-state compute on a **30 to 90 day floor**, target **70 to 85% coverage** via Azure Reservations / Savings Plans, GCP Committed Use Discounts, or Huawei Cloud Reserved Instances, and review utilization and coverage monthly.
 - **SLOs Are Hard Constraints:** Never trade an availability incident or latency regression for a cost saving. Every rightsizing proposal includes rollback steps and P95/P99 headroom verification.
 - **Unit Economics:** Track cost per transaction, cost per active tenant, or cost per API call alongside gross spend so healthy business growth is never mistaken for waste.
+- **Agent Unit Economics:** In the weekly audit, measure cost per independently accepted agent task, including retries and human review, using the [outcome review](../docs/outcome-review.md).
 - **Anomaly Triage:** Flag daily spend variance above **15%** (or an absolute spike above team budget threshold) for investigation within 24 hours. Investigate root cause first; never auto-terminate production workloads.
 
 ## Agent Action Boundaries
